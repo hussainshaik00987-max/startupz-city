@@ -24,6 +24,7 @@ subtitle-task/
 !video_engine/scene.html
 *.py
 !video_engine/*.py
+!process_daily_data.py
 
 # Build & env
 video_engine/build/
