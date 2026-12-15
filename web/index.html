@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#CFE8FC">
+  <title>Startupz City — SIHU Digital Studio (@SihuSpot)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Light-Editorial Top Header -->
+    <header class="hud-header">
+      <div class="hud-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="brand-beacon"></span>
+          <span>S</span>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-eyebrow">
+            <span>SIHU DIGITAL STUDIO</span>
+            <span aria-hidden="true">•</span>
+            <span class="handle-tag">@SihuSpot</span>
+          </div>
+          <h1 id="city-header-title">Startupz <em>City.</em></h1>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <div class="episode-tracker" aria-label="Episode office build progress">
+          <span id="episode-badge" class="tracker-label">Day 01 • 1/24 Offices Built</span>
+          <span class="live-pill"><span class="live-dot" aria-hidden="true"></span>LIVE</span>
+        </div>
+
+        <a
+          href="https://instagram.com/SihuSpot"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-emerald"
+          id="join-community-header-btn"
+        >
+          Join Telugu Startup WhatsApp Community
+        </a>
+
+        <button type="button" class="btn-primary" id="open-reserve-btn" command="show-modal" commandfor="reserve-dialog">
+          Claim Your Building
+        </button>
+      </div>
+    </header>
+
+    <!-- Live 3D Miniature City Viewport -->
+    <main class="city-viewport" id="city-viewport">
+      <canvas id="city-canvas" aria-label="Interactive 3D miniature world of Startupz City"></canvas>
+
+      <!-- Projected Floating White Callout Pins -->
+      <div class="callout-layer" id="callout-layer" aria-hidden="true"></div>
+
+      <!-- Camera Controls -->
+      <div class="cam-controls" aria-label="Camera zoom and reset controls">
+        <button type="button" class="cam-btn" id="zoom-in-btn" title="Zoom in" aria-label="Zoom in">+</button>
+        <button type="button" class="cam-btn" id="zoom-out-btn" title="Zoom out" aria-label="Zoom out">−</button>
+        <button type="button" class="cam-btn" id="reset-cam-btn" title="Center on HQ" aria-label="Reset camera to HQ">⌖</button>
+      </div>
+
+      <div class="viewport-hint">
+        Drag to orbit/pan • Scroll or Pinch to zoom • Tap any building or "Your Brand Here" plot
+      </div>
+
+      <!-- Light-Editorial Business Showcase Drawer -->
+      <aside class="showcase-drawer" id="showcase-drawer" aria-live="polite" aria-label="Selected plot details" hidden>
+        <div class="drawer-handle" aria-hidden="true"></div>
+        <button type="button" class="drawer-close" id="drawer-close-btn" aria-label="Close plot details">✕</button>
+        <div id="drawer-content"></div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Native Reserve Your Building Modal -->
+  <dialog id="reserve-dialog" closedby="any" aria-labelledby="reserve-dialog-title">
+    <div class="modal-shell">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">PART 02 EXPANSION • @SIHUSPOT</span>
+          <h1 id="reserve-dialog-title">Reserve Your <em>Building</em></h1>
+        </div>
+        <button type="button" class="modal-close" id="close-reserve-btn" command="close" commandfor="reserve-dialog" aria-label="Close modal">✕</button>
+      </div>
+
+      <p class="modal-subtitle">
+        Claim your miniature corporate office in <strong>Startupz City</strong>. Featured in the next vertical Reel &amp; interactive 3D showcase.
+      </p>
+
+      <form id="reserve-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="brand-name">Brand Name <span aria-hidden="true">*</span></label>
+            <input type="text" id="brand-name" name="brand_name" required minlength="2" placeholder="e.g. Deccan Brew Cafe" autocomplete="organization" enterkeyhint="next" autofocus>
+            <span class="field-error" id="err-brand-name" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="owner-name">Owner Name <span aria-hidden="true">*</span></label>
+            <input type="text" id="owner-name" name="owner_name" required minlength="2" placeholder="e.g. Karthik Reddy" autocomplete="name" enterkeyhint="next">
+            <span class="field-error" id="err-owner-name" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="business-category">Business Category <span aria-hidden="true">*</span></label>
+            <select id="business-category" name="category" required>
+              <option value="">Select category…</option>
+              <option value="Tech Startup / SaaS">Tech Startup / SaaS</option>
+              <option value="Digital Agency & Studio">Digital Agency &amp; Studio</option>
+              <option value="Cafe & Hospitality">Cafe &amp; Hospitality</option>
+              <option value="Clinic & Healthcare">Clinic &amp; Healthcare</option>
+              <option value="D2C & Retail Brand">D2C &amp; Retail Brand</option>
+              <option value="EdTech & Coaching">EdTech &amp; Coaching</option>
+              <option value="Other Local Business">Other Local Business</option>
+            </select>
+            <span class="field-error" id="err-business-category" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="whatsapp-number">WhatsApp Number <span aria-hidden="true">*</span></label>
+            <input type="tel" id="whatsapp-number" name="whatsapp" required pattern="[0-9+\-\s]{10,15}" inputmode="tel" placeholder="+91 98765 43210" autocomplete="tel" enterkeyhint="next">
+            <span class="field-error" id="err-whatsapp-number" aria-live="polite"></span>
+          </div>
+
+          <div class="field field-full">
+            <label for="social-handle">Website or Instagram Handle <span aria-hidden="true">*</span></label>
+            <input type="text" id="social-handle" name="handle" required placeholder="@yourbrand or https://yourbrand.com" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done">
+            <span class="field-error" id="err-social-handle" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <input type="hidden" id="selected-plot-id" name="preferred_plot_id" value="">
+
+        <div id="reserve-feedback" class="reserve-feedback" hidden aria-live="polite"></div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost" id="cancel-reserve-btn">Cancel</button>
+          <button type="submit" class="btn-primary" id="submit-reserve-btn">Reserve Building</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

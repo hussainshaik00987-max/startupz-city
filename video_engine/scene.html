@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Startupz City — 1080x1920 Reference-Locked Renderer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #CFE8FC;
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+    }
+    .stage-wrap {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+    }
+    #gl-canvas {
+      display: block;
+      width: 1080px;
+      height: 1920px;
+    }
+    #callout-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .pin-callout {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .pin-card {
+      background: #FFFFFF;
+      color: #0F172A;
+      font-weight: 800;
+      font-size: 32px;
+      padding: 16px 32px;
+      border-radius: 20px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.2);
+      white-space: nowrap;
+    }
+    .pin-stem {
+      width: 3px;
+      height: 82px;
+      background: #0F172A;
+    }
+    .pin-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #22C55E;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 6px 16px rgba(34, 197, 94, 0.45);
+      display: grid;
+      place-items: center;
+    }
+    .pin-badge::after {
+      content: "";
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #FFFFFF;
+    }
+    /* Top Editorial Headline at y = 210px */
+    .editorial-headline {
+      position: absolute;
+      top: 210px;
+      left: 60px;
+      right: 60px;
+      text-align: center;
+      color: #111827;
+      font-size: 64px;
+      line-height: 1.16;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-shadow: 0 2px 18px rgba(255, 255, 255, 0.65);
+      pointer-events: none;
+    }
+    .editorial-headline em {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+    }
+    /* Floating Dark Pill Badges at y = 1480px */
+    .cta-pills {
+      position: absolute;
+      top: 1480px;
+      left: 60px;
+      right: 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      pointer-events: none;
+    }
+    .dark-pill {
+      background: #18181B;
+      color: #FFFFFF;
+      font-size: 32px;
+      font-weight: 700;
+      padding: 20px 38px;
+      border-radius: 999px;
+      box-shadow: 0 16px 38px rgba(15, 23, 42, 0.34);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      white-space: nowrap;
+    }
+    /* Shot 7 Outro Brand Card + Tagline Pill */
+    .outro-overlay {
+      position: absolute;
+      top: 520px;
+      left: 0;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 26px;
+      pointer-events: none;
+    }
+    .brand-square {
+      width: 240px;
+      height: 240px;
+      border-radius: 44px;
+      background: #18181B;
+      border: 4px solid #22C55E;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      text-align: center;
+      padding: 18px;
+    }
+    .brand-square .logo-title {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand-square .logo-sub {
+      margin-top: 6px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #22C55E;
+    }
+    .tagline-pill {
+      background: #18181B;
+      color: #FFFFFF;
+      font-size: 34px;
+      font-weight: 800;
+      padding: 18px 42px;
+      border-radius: 999px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.3);
+    }
+    .tagline-pill span {
+      color: #22C55E;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage-wrap">
+    <canvas id="gl-canvas" width="1080" height="1920"></canvas>
+    <div id="callout-layer"></div>
+    <div id="headline" class="editorial-headline"></div>
+    <div id="cta-pills" class="cta-pills" style="display:none;">
+      <div class="dark-pill">💬 Comment your brand name</div>
+      <div class="dark-pill">🚀 Comment 'COMMUNITY' for WhatsApp link</div>
+    </div>
+    <div id="outro-overlay" class="outro-overlay" style="display:none;">
+      <div class="brand-square">
+        <div class="logo-title">SIHU</div>
+        <div class="logo-sub">@SihuSpot</div>
+      </div>
+      <div class="tagline-pill">Your Brand. Your Office. <span>Our City.</span></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { MiniatureCity3D } from '../web/city3d.js';
+
+    const glCanvas = document.getElementById('gl-canvas');
+    const calloutLayer = document.getElementById('callout-layer');
+    const headlineEl = document.getElementById('headline');
+    const ctaPillsEl = document.getElementById('cta-pills');
+    const outroEl = document.getElementById('outro-overlay');
+
+    let city3d = null;
+    let shots = [];
+
+    function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function easeInOut(t) {
+      t = clamp01(t);
+      return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    }
+
+    function getActiveShot(t) {
+      for (const s of shots) {
+        if (t >= s.start_s && t < s.end_s) {
+          return { shot: s, lt: (t - s.start_s) / Math.max(0.01, s.end_s - s.start_s) };
+        }
+      }
+      const last = shots[shots.length - 1];
+      return { shot: last, lt: 1 };
+    }
+
+    function setCameraForShot(shot, lt) {
+      const e = easeInOut(lt);
+      const hq = city3d.hqFocusPos;
+      const sign = city3d.signboardFocusPos;
+      const cam = city3d.camera;
+
+      if (shot.camera === 'aerial_overview') {
+        cam.position.set(lerp(-5.5, -2.5, e), lerp(12.2, 10.8, e), lerp(24.0, 18.5, e));
+        cam.lookAt(lerp(-2.5, hq.x, e), 1.8, lerp(-1.5, hq.z, e));
+      } else if (shot.camera === 'hq_glide') {
+        cam.position.set(lerp(-2.5, hq.x + 5.2, e), lerp(13.5, 9.2, e), lerp(17.5, hq.z + 11.5, e));
+        cam.lookAt(hq.x, 1.8, hq.z);
+      } else if (shot.camera === 'hq_orbit') {
+        const ang = lerp(0.45, -0.45, e);
+        cam.position.set(hq.x + Math.sin(ang) * 10.5, lerp(9.2, 7.6, e), hq.z + Math.cos(ang) * 10.5);
+        cam.lookAt(hq.x, 1.9, hq.z);
+      } else if (shot.camera === 'empty_plots') {
+        cam.position.set(lerp(hq.x - 4, 6.5, e), lerp(8.5, 9.8, e), lerp(hq.z + 10, 14.0, e));
+        cam.lookAt(lerp(hq.x, 2.5, e), 1.0, lerp(hq.z, 2.5, e));
+      } else if (shot.camera === 'signboard_zoom') {
+        // Low-angle push-in toward white wooden "Your Brand Here" signboard
+        cam.position.set(lerp(sign.x - 2.2, sign.x - 0.6, e), lerp(4.2, 2.1, e), lerp(sign.z + 7.5, sign.z + 4.3, e));
+        cam.lookAt(sign.x, 1.05, sign.z + 0.35);
+      } else if (shot.camera === 'boulevard_pull') {
+        // Smooth pull-back down the central avenue toward the Startupz City archway
+        cam.position.set(lerp(1.4, 0.2, e), lerp(6.8, 5.2, e), lerp(11.0, 21.5, e));
+        cam.lookAt(0, 1.8, lerp(2.0, 10.0, e));
+      } else {
+        // archway_outro: pull-back through the white concrete Startupz City archway
+        cam.position.set(0, lerp(4.8, 5.2, e), lerp(24.5, 30.5, e));
+        cam.lookAt(0, 2.3, 12.0);
+      }
+    }
+
+    window.initScene = function(cityData, episodeObj) {
+      shots = episodeObj.shots;
+      city3d = new MiniatureCity3D(glCanvas, cityData);
+      city3d.resize(1080, 1920, 1);
+    };
+
+    window.renderFrame = function(t) {
+      if (!city3d || !shots.length) return;
+      const { shot, lt } = getActiveShot(t);
+
+      setCameraForShot(shot, lt);
+      city3d.update(t);
+
+      // Headline HTML (Bold Sans + Italic Serif)
+      const l1 = shot.line1 ? `<div>${shot.line1}</div>` : '';
+      const l2 = shot.line2 || shot.italic ? `<div>${shot.line2 ? shot.line2 + ' ' : ''}<em>${shot.italic || ''}</em></div>` : '';
+      headlineEl.innerHTML = l1 + l2;
+
+      // Floating green-pin white callouts
+      calloutLayer.innerHTML = '';
+      if (shot.show_pins) {
+        for (const item of city3d.getProjectedCallouts()) {
+          const el = document.createElement('div');
+          el.className = 'pin-callout';
+          el.style.left = `${item.x}px`;
+          el.style.top = `${item.y}px`;
+          el.innerHTML = `
+            <div class="pin-card">${item.plot.brand_name}</div>
+            <div class="pin-stem"></div>
+            <div class="pin-badge"></div>
+          `;
+          calloutLayer.appendChild(el);
+        }
+      }
+
+      // Shot 5 dark pill badges
+      if (shot.show_cta_pills) {
+        ctaPillsEl.style.display = 'flex';
+        ctaPillsEl.style.opacity = String(clamp01(lt * 4));
+      } else {
+        ctaPillsEl.style.display = 'none';
+      }
+
+      // Shot 7 Outro brand card + tagline pill
+      if (shot.show_outro_card) {
+        outroEl.style.display = 'flex';
+        outroEl.style.opacity = String(clamp01(lt * 4));
+      } else {
+        outroEl.style.display = 'none';
+      }
+    };
+  </script>
+</body>
+</html>

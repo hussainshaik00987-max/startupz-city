@@ -1,0 +1,33 @@
+# Large media, renders & unrelated workspace folders
+*.mp4
+*.wav
+*.mp3
+*.avi
+*.mov
+output/
+assets/
+broll/
+clips/
+raw/
+reference/
+engagement-invitation/
+geoatlas/
+pipeline/
+quizzz/
+reel-edit/
+reel-edit-2/
+reel-edit-3/
+stroke_reel/
+subtitle-task/
+*.html
+!web/index.html
+!video_engine/scene.html
+*.py
+!video_engine/*.py
+
+# Build & env
+video_engine/build/
+video_engine/ref_frames/
+__pycache__/
+.env
+node_modules/

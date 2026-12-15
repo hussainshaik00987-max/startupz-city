@@ -1,0 +1,5 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "node -e \"require('fs').copyFileSync('city_data.json', 'web/city_data.json')\"",
+  "outputDirectory": "web"
+}
