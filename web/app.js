@@ -6,18 +6,14 @@ const episodeBadge = document.getElementById('episode-badge');
 const drawer = document.getElementById('showcase-drawer');
 const drawerContent = document.getElementById('drawer-content');
 const drawerCloseBtn = document.getElementById('drawer-close-btn');
-const dialog = document.getElementById('reserve-dialog');
-const openReserveBtn = document.getElementById('open-reserve-btn');
-const closeReserveBtn = document.getElementById('close-reserve-btn');
-const cancelReserveBtn = document.getElementById('cancel-reserve-btn');
-const reserveForm = document.getElementById('reserve-form');
-const reserveFeedback = document.getElementById('reserve-feedback');
-const selectedPlotInput = document.getElementById('selected-plot-id');
+const joinCommunityBtn = document.getElementById('join-community-header-btn');
+const claimBusinessBtn = document.getElementById('claim-business-header-btn');
+const searchInput = document.getElementById('city-search');
+const searchResults = document.getElementById('search-results');
 
 let city3d = null;
 let cityData = null;
 
-// Orbit camera state
 const camState = {
   targetX: -3.7,
   targetZ: -3.6,
@@ -38,7 +34,7 @@ function escapeHtml(str) {
 }
 
 async function loadCityData() {
-  for (const url of ['../city_data.json', './city_data.json', '/city_data.json']) {
+  for (const url of ['./city_data.json', '../city_data.json', '/city_data.json']) {
     try {
       const res = await fetch(url, { cache: 'no-store' });
       if (res.ok) return await res.json();
@@ -47,6 +43,22 @@ async function loadCityData() {
     }
   }
   throw new Error('Could not load city_data.json');
+}
+
+function getInstagramUrl() {
+  return cityData?.instagram_profile_url || 'https://instagram.com/sihuspot';
+}
+
+function getWhatsAppUrl() {
+  return cityData?.whatsapp_community_url || 'https://chat.whatsapp.com/REPLACE_WITH_YOUR_COMMUNITY_LINK';
+}
+
+function focusPlot(plot) {
+  const cols = cityData.grid_cols || 6;
+  const rows = cityData.grid_rows || 4;
+  camState.targetX = (plot.col - (cols - 1) / 2) * 7.4;
+  camState.targetZ = (plot.row - (rows - 1) / 2) * 7.2;
+  camState.dist = 18;
 }
 
 function updateCamera() {
@@ -72,20 +84,24 @@ function syncCallouts() {
       <div class="pin-stem"></div>
       <div class="pin-badge"></div>
     `;
-    el.addEventListener('click', () => openPlotDrawer(item.plot));
+    el.addEventListener('click', () => openPlotAction(item.plot));
     calloutLayer.appendChild(el);
   }
 }
 
-function openPlotDrawer(plot) {
+function openPlotAction(plot) {
   if (!plot) return;
   if (plot.occupied) {
+    focusPlot(plot);
     const servicesHtml = (plot.services || []).map((s) => `<li>${escapeHtml(s)}</li>`).join('');
     const ig = (plot.instagram || '@SihuSpot').replace(/^@/, '');
+    const igProfileUrl = getInstagramUrl();
+    const waUrl = getWhatsAppUrl();
+
     drawerContent.innerHTML = `
       <div class="drawer-badges">
         <span class="badge-dark">${escapeHtml(plot.plot_label)}</span>
-        <span class="badge-green">${escapeHtml(plot.status || 'DAY 01 HQ')}</span>
+        <span class="badge-green">${escapeHtml(plot.status || 'LIVE OFFICE')}</span>
       </div>
       <h2 class="drawer-title">${escapeHtml(plot.brand_name)}</h2>
       <p class="drawer-cat">${escapeHtml(plot.category || 'Startup')}</p>
@@ -95,23 +111,69 @@ function openPlotDrawer(plot) {
         <a class="link-chip" href="${escapeHtml(plot.website || '#')}" target="_blank" rel="noopener noreferrer">Website ↗</a>
         <a class="link-chip" href="https://instagram.com/${escapeHtml(ig)}" target="_blank" rel="noopener noreferrer">Instagram ${escapeHtml(plot.instagram || '@SihuSpot')}</a>
       </div>
-      <button type="button" class="btn-primary drawer-cta" id="drawer-claim-btn">
-        Claim Your Building in Startupz City
-      </button>
+      <a class="btn-primary drawer-cta" href="${escapeHtml(igProfileUrl)}" target="_blank" rel="noopener noreferrer">
+        Claim Your Business
+      </a>
+      <a class="btn-emerald drawer-cta" style="margin-top: 0.5rem;" href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer">
+        Join Startup Community
+      </a>
     `;
     drawer.hidden = false;
-    document.getElementById('drawer-claim-btn')?.addEventListener('click', () => openReserveModal());
   } else {
-    drawer.hidden = true;
-    openReserveModal(plot.id);
+    // Clicking any "Your Brand Here" empty plot immediately opens Instagram DM profile
+    window.open(getInstagramUrl(), '_blank', 'noopener,noreferrer');
   }
 }
 
-function openReserveModal(plotId = '') {
-  selectedPlotInput.value = plotId;
-  reserveFeedback.hidden = true;
-  reserveFeedback.textContent = '';
-  if (!dialog.open) dialog.showModal();
+function setupSearch() {
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.trim().toLowerCase();
+    if (!q || !cityData) {
+      searchResults.hidden = true;
+      searchResults.innerHTML = '';
+      return;
+    }
+
+    const matches = cityData.plots
+      .filter((p) => {
+        const hay = [p.brand_name, p.category, p.plot_label, `plot ${p.plot_number}`]
+          .filter(Boolean)
+          .join(' ')
+          .toLowerCase();
+        return hay.includes(q);
+      })
+      .slice(0, 8);
+
+    if (matches.length === 0) {
+      searchResults.innerHTML = `<div class="search-item"><span>No matching startup or plot</span></div>`;
+      searchResults.hidden = false;
+      return;
+    }
+
+    searchResults.innerHTML = '';
+    for (const p of matches) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'search-item';
+      btn.innerHTML = `
+        <strong>${escapeHtml(p.occupied ? p.brand_name : `${p.plot_label} — Your Brand Here`)}</strong>
+        <span>${escapeHtml(p.occupied ? (p.category || 'Built Office') : 'Tap to Claim on Instagram')}</span>
+      `;
+      btn.addEventListener('click', () => {
+        searchResults.hidden = true;
+        searchInput.value = '';
+        openPlotAction(p);
+      });
+      searchResults.appendChild(btn);
+    }
+    searchResults.hidden = false;
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.search-box')) {
+      searchResults.hidden = true;
+    }
+  });
 }
 
 function bindControls() {
@@ -140,7 +202,7 @@ function bindControls() {
     pointers.delete(e.pointerId);
     if (e.type === 'pointerup' && dragDist < 6 && city3d) {
       const plot = city3d.pickPlotAt(e.clientX, e.clientY);
-      if (plot) openPlotDrawer(plot);
+      if (plot) openPlotAction(plot);
     }
   };
 
@@ -162,6 +224,8 @@ function bindControls() {
     camState.dist = Math.min(camState.maxDist, camState.dist + 3.5);
   });
   document.getElementById('reset-cam-btn').addEventListener('click', () => {
+    camState.targetX = -3.7;
+    camState.targetZ = -3.6;
     camState.yaw = 0.24;
     camState.pitch = 0.52;
     camState.dist = 26;
@@ -171,81 +235,7 @@ function bindControls() {
     drawer.hidden = true;
   });
 
-  if (!('commandForElement' in HTMLButtonElement.prototype)) {
-    openReserveBtn.addEventListener('click', () => openReserveModal());
-    closeReserveBtn.addEventListener('click', () => dialog.close('cancel'));
-  }
-  cancelReserveBtn.addEventListener('click', () => dialog.close('cancel'));
-
-  if (!('closedBy' in HTMLDialogElement.prototype)) {
-    const outside = (e) => {
-      const r = dialog.getBoundingClientRect();
-      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-    };
-    let pressedOut = false;
-    dialog.addEventListener('pointerdown', (e) => { pressedOut = outside(e); });
-    dialog.addEventListener('pointerup', (e) => { if (pressedOut && outside(e)) dialog.close('backdrop'); });
-  }
-  dialog.addEventListener('close', () => { dialog.returnValue = ''; });
-
-  const fields = reserveForm.querySelectorAll('input[required], select[required]');
-  const validateField = (input) => {
-    const errEl = document.getElementById(`err-${input.id}`);
-    if (!errEl) return input.checkValidity();
-    errEl.textContent = input.validity.valueMissing
-      ? 'This field is required.'
-      : input.validity.tooShort
-      ? `Enter at least ${input.minLength} characters.`
-      : input.validity.patternMismatch
-      ? 'Enter a valid 10–15 digit WhatsApp number.'
-      : '';
-    input.setAttribute('aria-invalid', input.checkValidity() ? 'false' : 'true');
-    return input.checkValidity();
-  };
-
-  fields.forEach((f) => {
-    f.addEventListener('blur', () => validateField(f));
-    f.addEventListener('input', () => {
-      if (f.getAttribute('aria-invalid') === 'true') validateField(f);
-    });
-  });
-
-  reserveForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    let firstInvalid = null;
-    fields.forEach((f) => {
-      if (!validateField(f) && !firstInvalid) firstInvalid = f;
-    });
-    if (firstInvalid) {
-      firstInvalid.focus();
-      return;
-    }
-
-    const fd = new FormData(reserveForm);
-    const payload = {
-      brand_name: String(fd.get('brand_name') || '').trim(),
-      owner_name: String(fd.get('owner_name') || '').trim(),
-      category: String(fd.get('category') || ''),
-      whatsapp: String(fd.get('whatsapp') || '').trim(),
-      handle: String(fd.get('handle') || '').trim(),
-      preferred_plot_id: String(fd.get('preferred_plot_id') || ''),
-      episode_target: (cityData?.episode || 1) + 1,
-      created_at: new Date().toISOString()
-    };
-
-    try {
-      const list = JSON.parse(localStorage.getItem('startupz_city_reservations') || '[]');
-      list.push(payload);
-      localStorage.setItem('startupz_city_reservations', JSON.stringify(list));
-    } catch (_) {}
-
-    reserveFeedback.hidden = false;
-    reserveFeedback.innerHTML = `
-      <strong>Building Reserved for Part 0${payload.episode_target}!</strong><br>
-      <strong>${escapeHtml(payload.brand_name)}</strong> is queued. @SihuSpot will reach out on WhatsApp (${escapeHtml(payload.whatsapp)}).
-    `;
-    reserveForm.reset();
-  });
+  setupSearch();
 }
 
 async function init() {
@@ -254,6 +244,9 @@ async function init() {
   const total = cityData.total_plots || cityData.plots.length;
   const epPad = String(cityData.episode || 1).padStart(2, '0');
   episodeBadge.textContent = `Day ${epPad} • ${built}/${total} Offices Built`;
+
+  joinCommunityBtn.href = getWhatsAppUrl();
+  claimBusinessBtn.href = getInstagramUrl();
 
   city3d = new MiniatureCity3D(canvas, cityData);
   const doResize = () => {
@@ -265,7 +258,7 @@ async function init() {
   bindControls();
 
   const hq = cityData.plots.find((p) => p.occupied);
-  if (hq) openPlotDrawer(hq);
+  if (hq) openPlotAction(hq);
 
   const start = performance.now();
   function animate(now) {
