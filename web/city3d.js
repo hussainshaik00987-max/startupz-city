@@ -318,7 +318,7 @@ export class MiniatureCity3D {
         this.hqFocusPos.set(x, 1.8, z);
       } else if (plot.signboard) {
         this._buildWoodenSignboard(x, z);
-        if (plot.plot_number === 15) {
+        if (plot.plot_number === 5 || (plot.plot_number === 15 && this.signboardFocusPos.lengthSq() < 2)) {
           this.signboardFocusPos.set(x, 0.85, z);
         }
       }
@@ -560,6 +560,13 @@ export class MiniatureCity3D {
     }
 
     this.renderer.render(this.scene, this.camera);
+  }
+
+  getPlotWorldPos(plotId) {
+    const plot = this.cityData.plots.find((p) => p.id === plotId);
+    if (!plot) return this.hqFocusPos.clone();
+    const { x, z } = this._gridToWorld(plot.col, plot.row);
+    return new THREE.Vector3(x, plot.occupied ? 1.8 : 0.85, z);
   }
 
   getProjectedCallouts() {

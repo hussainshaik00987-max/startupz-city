@@ -160,7 +160,24 @@
       box-shadow: 0 16px 40px rgba(15, 23, 42, 0.3);
     }
     .tagline-pill span {
-      color: #22C55E;
+      color: #4ADE80;
+    }
+    .disclaimer-pill {
+      position: absolute;
+      bottom: 130px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.94);
+      color: #111827;
+      font-size: 22px;
+      font-weight: 700;
+      text-align: center;
+      padding: 16px 32px;
+      border-radius: 20px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+      line-height: 1.35;
+      white-space: nowrap;
+      pointer-events: none;
     }
   </style>
 </head>
@@ -178,7 +195,10 @@
         <div class="logo-title">SIHU</div>
         <div class="logo-sub">@SihuSpot</div>
       </div>
-      <div class="tagline-pill">Your Brand. Your Office. <span>Our City.</span></div>
+      <div class="tagline-pill">Your Startup. Your Office. <span>Our City.</span></div>
+    </div>
+    <div id="disclaimer-pill" class="disclaimer-pill" style="display:none;">
+      AI-generated virtual city project.<br>For entertainment purposes only.
     </div>
   </div>
 
@@ -190,6 +210,7 @@
     const headlineEl = document.getElementById('headline');
     const ctaPillsEl = document.getElementById('cta-pills');
     const outroEl = document.getElementById('outro-overlay');
+    const disclaimerEl = document.getElementById('disclaimer-pill');
 
     let city3d = null;
     let shots = [];
@@ -230,10 +251,15 @@
       } else if (shot.camera === 'empty_plots') {
         cam.position.set(lerp(hq.x - 4, 6.5, e), lerp(8.5, 9.8, e), lerp(hq.z + 10, 14.0, e));
         cam.lookAt(lerp(hq.x, 2.5, e), 1.0, lerp(hq.z, 2.5, e));
+      } else if (shot.camera === 'focus_plot') {
+        const target = shot.focus_plot_id ? city3d.getPlotWorldPos(shot.focus_plot_id) : hq;
+        const ang = lerp(0.42, -0.25, e);
+        cam.position.set(target.x + Math.sin(ang) * 9.8, lerp(8.8, 6.4, e), target.z + Math.cos(ang) * 10.2);
+        cam.lookAt(target.x, 1.85, target.z);
       } else if (shot.camera === 'signboard_zoom') {
-        // Low-angle push-in toward white wooden "Your Brand Here" signboard
-        cam.position.set(lerp(sign.x - 2.2, sign.x - 0.6, e), lerp(4.2, 2.1, e), lerp(sign.z + 7.5, sign.z + 4.3, e));
-        cam.lookAt(sign.x, 1.05, sign.z + 0.35);
+        const target = shot.focus_plot_id ? city3d.getPlotWorldPos(shot.focus_plot_id) : sign;
+        cam.position.set(lerp(target.x - 2.0, target.x - 0.5, e), lerp(4.2, 2.0, e), lerp(target.z + 7.4, target.z + 4.3, e));
+        cam.lookAt(target.x, 1.05, target.z + 0.35);
       } else if (shot.camera === 'boulevard_pull') {
         // Smooth pull-back down the central avenue toward the Startupz City archway
         cam.position.set(lerp(1.4, 0.2, e), lerp(6.8, 5.2, e), lerp(11.0, 21.5, e));
@@ -288,12 +314,18 @@
         ctaPillsEl.style.display = 'none';
       }
 
-      // Shot 7 Outro brand card + tagline pill
+      // Shot 7 Outro brand card + tagline pill + disclaimer
       if (shot.show_outro_card) {
         outroEl.style.display = 'flex';
         outroEl.style.opacity = String(clamp01(lt * 4));
       } else {
         outroEl.style.display = 'none';
+      }
+      if (shot.show_disclaimer) {
+        disclaimerEl.style.display = 'block';
+        disclaimerEl.style.opacity = String(clamp01(lt * 4));
+      } else {
+        disclaimerEl.style.display = 'none';
       }
     };
   </script>

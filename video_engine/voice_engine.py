@@ -62,18 +62,34 @@ def any_audio_to_wav_mono(src_path: Path, dst_wav: Path, sr: int = SAMPLE_RATE) 
 
 
 def synthesize_daytime_sfx_bed(total_dur_s: float, shots: List[Dict[str, Any]]) -> np.ndarray:
-    """Synthesize subtle daytime city ambience, soft camera whooshes, and clean transition chimes."""
+    """Synthesize uplifting modern ambient corporate/tech pad + subtle UI pop/whoosh SFX."""
     n = int(total_dur_s * SAMPLE_RATE)
     t = np.linspace(0, total_dur_s, n, endpoint=False, dtype=np.float32)
 
-    # Gentle warm daytime air pad
-    rng = np.random.default_rng(42)
-    air = rng.normal(0, 0.08, n).astype(np.float32)
-    kernel = np.ones(64, dtype=np.float32) / 64.0
-    amb = np.convolve(air, kernel, mode="same") + 0.06 * np.sin(2 * np.pi * 110.0 * t)
-    sfx = amb.astype(np.float32)
+    # Uplifting modern corporate/tech ambient chord progression (Cmaj7 -> Am7 -> Fmaj7 -> G6)
+    chords = [
+        (130.81, 164.81, 196.00, 246.94),
+        (110.00, 130.81, 164.81, 196.00),
+        (87.31,  130.81, 164.81, 220.00),
+        (98.00,  146.83, 196.00, 246.94),
+    ]
+    bar_s = 4.0
+    pad = np.zeros(n, dtype=np.float32)
+    bar_idx = ((t / bar_s).astype(np.int32)) % len(chords)
+    bar_phase = (t % bar_s) / bar_s
+    bar_env = np.sin(np.pi * bar_phase) ** 0.45
 
-    def add_whoosh(center_s: float, dur_s: float = 0.55, amp: float = 0.20):
+    for idx, ch in enumerate(chords):
+        mask = (bar_idx == idx).astype(np.float32)
+        chord_sig = sum(np.sin(2 * np.pi * f * t + fi * 0.5) for fi, f in enumerate(ch)) / len(ch)
+        pad += mask * bar_env * chord_sig
+
+    # Gentle warm pulse shimmer
+    pulse_lfo = 0.72 + 0.28 * np.sin(2 * np.pi * 2.0 * t)
+    sfx = (0.34 * pad * pulse_lfo).astype(np.float32)
+    rng = np.random.default_rng(42)
+
+    def add_whoosh(center_s: float, dur_s: float = 0.50, amp: float = 0.22):
         s_idx = max(0, int((center_s - dur_s * 0.4) * SAMPLE_RATE))
         e_idx = min(n, int((center_s + dur_s * 0.6) * SAMPLE_RATE))
         if e_idx <= s_idx:
@@ -85,23 +101,23 @@ def synthesize_daytime_sfx_bed(total_dur_s: float, shots: List[Dict[str, Any]]) 
         filtered = np.convolve(noise, k2, mode="same")
         sfx[s_idx:e_idx] += amp * env * filtered
 
-    def add_chime(start_s: float, base_freq: float = 659.25, amp: float = 0.16):
-        dur_s = 0.7
+    def add_pop_chime(start_s: float, base_freq: float = 659.25, amp: float = 0.24):
+        dur_s = 0.55
         s_idx = max(0, int(start_s * SAMPLE_RATE))
         e_idx = min(n, int((start_s + dur_s) * SAMPLE_RATE))
         if e_idx <= s_idx:
             return
         lt = np.linspace(0, dur_s, e_idx - s_idx, dtype=np.float32)
-        env = np.exp(-lt * 5.5) * np.minimum(1.0, lt / 0.015)
+        env = np.exp(-lt * 6.5) * np.minimum(1.0, lt / 0.012)
         sig = 0.65 * np.sin(2 * np.pi * base_freq * lt) + 0.35 * np.sin(2 * np.pi * base_freq * 1.5 * lt)
         sfx[s_idx:e_idx] += amp * env * sig
 
     for idx, sh in enumerate(shots):
         st = float(sh["start_s"])
         if idx > 0:
-            add_whoosh(st, amp=0.18)
-        if sh["id"] in ("shot_3", "shot_5", "shot_7"):
-            add_chime(st + 0.12, base_freq=587.33 + idx * 45, amp=0.14)
+            add_whoosh(st, amp=0.20)
+        if sh.get("show_pins") or sh.get("show_outro_card"):
+            add_pop_chime(st + 0.08, base_freq=587.33 + idx * 55, amp=0.22)
 
     left = sfx
     right = np.roll(sfx, 160)
@@ -129,7 +145,7 @@ def master_audio_ffmpeg(vo_raw_wav: Path, sfx_raw_wav: Path, final_wav: Path) ->
             "ffmpeg", "-y", "-v", "error",
             "-i", str(vo_mastered),
             "-i", str(sfx_raw_wav),
-            "-filter_complex", "[1:a]volume=-24dB[sfx];[0:a][sfx]amix=inputs=2:duration=first:normalize=0[out]",
+            "-filter_complex", "[1:a]volume=-21dB[sfx];[0:a][sfx]amix=inputs=2:duration=first:normalize=0[out]",
             "-map", "[out]",
             "-ac", "2", "-ar", str(SAMPLE_RATE),
             str(mixed_pre),
