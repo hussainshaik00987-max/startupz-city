@@ -4,9 +4,9 @@
   "handle": "@SihuSpot",
   "instagram_profile_url": "https://instagram.com/sihuspot",
   "whatsapp_community_url": "https://chat.whatsapp.com/REPLACE_WITH_YOUR_COMMUNITY_LINK",
-  "episode": 2,
-  "episode_title": "Day 02 \u2022 4 Offices Built",
-  "city_header": "Startupz City \u2014 Day 02",
+  "episode": 3,
+  "episode_title": "Day 03 \u2022 7 Offices Built",
+  "city_header": "Startupz City \u2014 Day 03",
   "total_plots": 24,
   "grid_cols": 6,
   "grid_rows": 4,
@@ -59,12 +59,14 @@
       "prime_corner": true,
       "signboard": false,
       "brand_name": "DevioSpark",
-      "category": "Tech & Web Studio (by Vinay)",
-      "tagline": "Tech & Web Studio (by Vinay) \u2022 Built in Day 02",
-      "status": "DAY 02 NEW",
+      "category": "Tech & Web Studio",
+      "tagline": "Tech & Web Studio \u2022 Built in Day 02",
+      "status": "DAY 02",
       "roof_color": "#1E3A8A",
       "accent_color": "#3B82F6",
-      "episode_added": 2
+      "episode_added": 2,
+      "website": "https://deviospark.in",
+      "instagram": "@vinayyy._.999"
     },
     {
       "id": "plot_03",
@@ -76,12 +78,13 @@
       "prime_corner": false,
       "signboard": false,
       "brand_name": "Tat",
-      "category": "Emerging Brand (by Praveen)",
-      "tagline": "Emerging Brand (by Praveen) \u2022 Built in Day 02",
-      "status": "DAY 02 NEW",
+      "category": "Startup & Brand",
+      "tagline": "Startup & Brand \u2022 Built in Day 02",
+      "status": "DAY 02",
       "roof_color": "#991B1B",
       "accent_color": "#EF4444",
-      "episode_added": 2
+      "episode_added": 2,
+      "instagram": "@praveen.surimenu"
     },
     {
       "id": "plot_04",
@@ -93,12 +96,13 @@
       "prime_corner": false,
       "signboard": false,
       "brand_name": "Raja Creations",
-      "category": "Creative Studio",
-      "tagline": "Creative Studio \u2022 Built in Day 02",
-      "status": "DAY 02 NEW",
+      "category": "Creative & Media Studio",
+      "tagline": "Creative & Media Studio \u2022 Built in Day 02",
+      "status": "DAY 02",
       "roof_color": "#065F46",
       "accent_color": "#10B981",
-      "episode_added": 2
+      "episode_added": 2,
+      "instagram": "@raja_creations_9"
     },
     {
       "id": "plot_05",
@@ -106,9 +110,18 @@
       "plot_label": "PLOT #05",
       "row": 0,
       "col": 3,
-      "occupied": false,
+      "occupied": true,
       "prime_corner": false,
-      "signboard": true
+      "signboard": false,
+      "brand_name": "PM",
+      "rooftop_label": "PM",
+      "category": "Startup & Brand",
+      "tagline": "Startup & Brand \u2022 Built in Day 03",
+      "status": "DAY 03 NEW",
+      "roof_color": "#334155",
+      "accent_color": "#64748B",
+      "instagram": "@txt_shafi",
+      "episode_added": 3
     },
     {
       "id": "plot_06",
@@ -116,9 +129,18 @@
       "plot_label": "PLOT #06",
       "row": 0,
       "col": 4,
-      "occupied": false,
+      "occupied": true,
       "prime_corner": false,
-      "signboard": false
+      "signboard": false,
+      "brand_name": "Charan Kiram",
+      "rooftop_label": "Charan Kiram",
+      "category": "Local Business & Brand",
+      "tagline": "Local Business & Brand \u2022 Built in Day 03",
+      "status": "DAY 03 NEW",
+      "roof_color": "#C2410C",
+      "accent_color": "#F97316",
+      "instagram": "@mr_cherry_408",
+      "episode_added": 3
     },
     {
       "id": "plot_07",
@@ -126,9 +148,18 @@
       "plot_label": "PLOT #07",
       "row": 0,
       "col": 5,
-      "occupied": false,
+      "occupied": true,
       "prime_corner": true,
-      "signboard": false
+      "signboard": false,
+      "brand_name": "Ankush FX Editing Coaching Office",
+      "rooftop_label": "Ankush FX",
+      "category": "Video Editing Coaching & Creative Studio",
+      "tagline": "Video Editing Coaching & Creative Studio \u2022 Built in Day 03",
+      "status": "DAY 03 NEW",
+      "roof_color": "#312E81",
+      "accent_color": "#6366F1",
+      "instagram": "@ankush__fx.am",
+      "episode_added": 3
     },
     {
       "id": "plot_08",
@@ -138,7 +169,7 @@
       "col": 0,
       "occupied": false,
       "prime_corner": false,
-      "signboard": false
+      "signboard": true
     },
     {
       "id": "plot_09",
@@ -446,6 +477,79 @@
           "line1": "See you in",
           "line2": "",
           "italic": "Part 3.",
+          "camera": "archway_outro",
+          "show_pins": false,
+          "show_outro_card": true,
+          "show_disclaimer": true
+        }
+      ]
+    },
+    "3": {
+      "episode": 3,
+      "voice_file": "assets/part_03_voice.mp3",
+      "shots": [
+        {
+          "id": "shot_1",
+          "start_s": 0.0,
+          "end_s": 8.58,
+          "line1": "Day 03.",
+          "line2": "7 offices",
+          "italic": "built.",
+          "camera": "aerial_overview",
+          "show_pins": true
+        },
+        {
+          "id": "shot_2",
+          "start_s": 8.58,
+          "end_s": 12.65,
+          "line1": "Plot #05.",
+          "line2": "",
+          "italic": "PM.",
+          "camera": "focus_plot",
+          "focus_plot_id": "plot_05",
+          "show_pins": true
+        },
+        {
+          "id": "shot_3",
+          "start_s": 12.65,
+          "end_s": 16.16,
+          "line1": "Plot #06.",
+          "line2": "",
+          "italic": "Charan Kiram.",
+          "camera": "focus_plot",
+          "focus_plot_id": "plot_06",
+          "show_pins": true
+        },
+        {
+          "id": "shot_4",
+          "start_s": 16.16,
+          "end_s": 28.27,
+          "line1": "Plot #07.",
+          "line2": "",
+          "italic": "Ankush FX.",
+          "camera": "focus_plot",
+          "focus_plot_id": "plot_07",
+          "show_pins": true
+        },
+        {
+          "id": "shot_5",
+          "start_s": 28.27,
+          "end_s": 36.14,
+          "line1": "17 plots left.",
+          "line2": "Is yours",
+          "italic": "next?",
+          "camera": "signboard_zoom",
+          "focus_plot_id": "plot_08",
+          "show_pins": false,
+          "show_cta_pills": true
+        },
+        {
+          "id": "shot_6",
+          "start_s": 36.14,
+          "end_s": 45.19,
+          "line1": "See you in",
+          "line2": "",
+          "italic": "Part 4.",
           "camera": "archway_outro",
           "show_pins": false,
           "show_outro_card": true,

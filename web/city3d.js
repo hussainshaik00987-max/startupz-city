@@ -318,7 +318,7 @@ export class MiniatureCity3D {
         this.hqFocusPos.set(x, 1.8, z);
       } else if (plot.signboard) {
         this._buildWoodenSignboard(x, z);
-        if (plot.plot_number === 5 || (plot.plot_number === 15 && this.signboardFocusPos.lengthSq() < 2)) {
+        if (plot.plot_number === 8 || plot.plot_number === 5 || (plot.plot_number === 15 && this.signboardFocusPos.lengthSq() < 2)) {
           this.signboardFocusPos.set(x, 0.85, z);
         }
       }
@@ -377,7 +377,7 @@ export class MiniatureCity3D {
     grp.add(awning);
 
     // Rooftop 3D Brand Signboard
-    const signTex = makeSignTexture([plot.brand_name], '#111827', '#FFFFFF', '#22C55E');
+    const signTex = makeSignTexture([plot.rooftop_label || plot.brand_name], '#111827', '#FFFFFF', '#22C55E');
     const signBoard = new THREE.Mesh(
       new THREE.BoxGeometry(2.9, 0.85, 0.18),
       [
