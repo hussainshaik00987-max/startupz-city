@@ -70,52 +70,74 @@ function updateCamera() {
   city3d.camera.lookAt(camState.targetX, 1.2, camState.targetZ);
 }
 
+const pinElements = new Map();
+
 function syncCallouts() {
   if (!city3d) return;
   const projected = city3d.getProjectedCallouts();
-  calloutLayer.innerHTML = '';
+  const activeIds = new Set();
+
   for (const item of projected) {
-    const el = document.createElement('div');
-    el.className = 'pin-callout';
+    const id = item.plot.id;
+    activeIds.add(id);
+    let el = pinElements.get(id);
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'pin-callout';
+      el.innerHTML = `
+        <div class="pin-card">${escapeHtml(item.plot.callout_label || item.plot.brand_name)}</div>
+        <div class="pin-stem"></div>
+        <div class="pin-badge"></div>
+      `;
+      el.addEventListener('click', () => openPlotAction(item.plot));
+      calloutLayer.appendChild(el);
+      pinElements.set(id, el);
+    }
     el.style.left = `${item.x}px`;
     el.style.top = `${item.y}px`;
-    el.innerHTML = `
-      <div class="pin-card">${escapeHtml(item.plot.brand_name)}</div>
-      <div class="pin-stem"></div>
-      <div class="pin-badge"></div>
-    `;
-    el.addEventListener('click', () => openPlotAction(item.plot));
-    calloutLayer.appendChild(el);
+    el.style.display = 'flex';
+  }
+
+  for (const [id, el] of pinElements.entries()) {
+    if (!activeIds.has(id)) {
+      el.style.display = 'none';
+    }
   }
 }
 
 function openPlotAction(plot) {
   if (!plot) return;
   if (plot.occupied) {
-    focusPlot(plot);
+    if (plot.is_landmark) {
+      camState.targetX = 0;
+      camState.targetZ = 0;
+      camState.dist = 16;
+    } else {
+      focusPlot(plot);
+    }
     const servicesHtml = (plot.services || []).map((s) => `<li>${escapeHtml(s)}</li>`).join('');
-    const ig = (plot.instagram || '@SihuSpot').replace(/^@/, '');
+    const igHandle = plot.instagram || '@SihuSpot';
+    const igSlug = igHandle.replace(/^@/, '');
     const igProfileUrl = getInstagramUrl();
-    const waUrl = getWhatsAppUrl();
+    const websiteBtn = plot.website
+      ? `<a class="link-chip" href="${escapeHtml(plot.website)}" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>`
+      : '';
 
     drawerContent.innerHTML = `
       <div class="drawer-badges">
         <span class="badge-dark">${escapeHtml(plot.plot_label)}</span>
-        <span class="badge-green">${escapeHtml(plot.status || 'LIVE OFFICE')}</span>
+        <span class="badge-green">LIVE IN STARTUPZ CITY</span>
       </div>
       <h2 class="drawer-title">${escapeHtml(plot.brand_name)}</h2>
       <p class="drawer-cat">${escapeHtml(plot.category || 'Startup')}</p>
       <p class="drawer-tagline">${escapeHtml(plot.tagline || '')}</p>
       ${servicesHtml ? `<ul class="service-list">${servicesHtml}</ul>` : ''}
       <div class="drawer-links">
-        <a class="link-chip" href="${escapeHtml(plot.website || '#')}" target="_blank" rel="noopener noreferrer">Website ↗</a>
-        <a class="link-chip" href="https://instagram.com/${escapeHtml(ig)}" target="_blank" rel="noopener noreferrer">Instagram ${escapeHtml(plot.instagram || '@SihuSpot')}</a>
+        ${websiteBtn}
+        <a class="link-chip" href="https://instagram.com/${escapeHtml(igSlug)}" target="_blank" rel="noopener noreferrer">Instagram ${escapeHtml(igHandle)}</a>
       </div>
       <a class="btn-primary drawer-cta" href="${escapeHtml(igProfileUrl)}" target="_blank" rel="noopener noreferrer">
-        Claim Your Business
-      </a>
-      <a class="btn-emerald drawer-cta" style="margin-top: 0.5rem;" href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer">
-        Join Startup Community
+        Claim Your Plot
       </a>
     `;
     drawer.hidden = false;
@@ -134,9 +156,10 @@ function setupSearch() {
       return;
     }
 
-    const matches = cityData.plots
+    const allItems = [...(cityData.landmarks || []), ...cityData.plots];
+    const matches = allItems
       .filter((p) => {
-        const hay = [p.brand_name, p.category, p.plot_label, `plot ${p.plot_number}`]
+        const hay = [p.brand_name, p.callout_label, p.category, p.plot_label, p.plot_number ? `plot ${p.plot_number}` : '']
           .filter(Boolean)
           .join(' ')
           .toLowerCase();
@@ -243,7 +266,10 @@ async function init() {
   const built = cityData.plots.filter((p) => p.occupied).length;
   const total = cityData.total_plots || cityData.plots.length;
   const epPad = String(cityData.episode || 1).padStart(2, '0');
-  episodeBadge.textContent = `Day ${epPad} • ${built}/${total} Offices Built`;
+  const hasCafe = (cityData.landmarks || []).some((l) => l.id === 'landmark_sihu_cafe');
+  episodeBadge.textContent = hasCafe
+    ? `DAY ${epPad} • ${built}/${total} OFFICES + SIHU CAFE LIVE`
+    : `Day ${epPad} • ${built}/${total} Offices Built`;
 
   joinCommunityBtn.href = getWhatsAppUrl();
   claimBusinessBtn.href = getInstagramUrl();

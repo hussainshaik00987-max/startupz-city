@@ -155,6 +155,7 @@ export class MiniatureCity3D {
     this._buildClouds();
     this._buildRoadsAndMarkings();
     this._buildPlots();
+    this._buildLandmarks();
     this._buildArchway();
     this._buildTrafficAndPedestrians();
   }
@@ -475,12 +476,165 @@ export class MiniatureCity3D {
     this.scene.add(grp);
   }
 
+  _buildLandmarks() {
+    const landmarks = this.cityData.landmarks || [];
+    for (const lm of landmarks) {
+      if (lm.id === 'landmark_sihu_cafe') {
+        this._buildSihuCafe(lm, 0, 0);
+      }
+    }
+  }
+
+  _buildSihuCafe(lm, x, z) {
+    const grp = new THREE.Group();
+
+    // Central raised plaza pad
+    const plaza = new THREE.Mesh(
+      new THREE.BoxGeometry(4.9, 0.16, 4.5),
+      new THREE.MeshLambertMaterial({ color: '#E2E8F0' })
+    );
+    plaza.position.y = 0.08;
+    plaza.receiveShadow = true;
+    grp.add(plaza);
+
+    const woodDeck = new THREE.Mesh(
+      new THREE.BoxGeometry(4.3, 0.18, 3.9),
+      new THREE.MeshLambertMaterial({ color: '#D6B892' })
+    );
+    woodDeck.position.y = 0.09;
+    woodDeck.receiveShadow = true;
+    grp.add(woodDeck);
+
+    // Warm wooden/cream modern kiosk structure
+    const kioskBody = new THREE.Mesh(
+      new THREE.BoxGeometry(2.3, 1.65, 1.7),
+      new THREE.MeshLambertMaterial({ color: '#FAF5EE' })
+    );
+    kioskBody.position.set(0, 0.98, -0.75);
+    kioskBody.castShadow = true;
+    kioskBody.receiveShadow = true;
+    grp.add(kioskBody);
+
+    // Warm wood counter & roof overhang
+    const woodMat = new THREE.MeshLambertMaterial({ color: '#92400E' });
+    const counter = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.45, 0.4), woodMat);
+    counter.position.set(0, 0.55, 0.2);
+    grp.add(counter);
+
+    const glowWin = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.75, 0.72),
+      new THREE.MeshBasicMaterial({ color: '#FDE68A' })
+    );
+    glowWin.position.set(0, 1.18, 0.11);
+    grp.add(glowWin);
+
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(2.75, 0.2, 2.2), woodMat);
+    roof.position.set(0, 1.9, -0.68);
+    roof.castShadow = true;
+    grp.add(roof);
+
+    // Coffee-cup rooftop signboard
+    const signCanvas = document.createElement('canvas');
+    signCanvas.width = 512;
+    signCanvas.height = 192;
+    const sctx = signCanvas.getContext('2d');
+    sctx.fillStyle = '#78350F';
+    sctx.fillRect(0, 0, 512, 192);
+    sctx.fillStyle = '#22C55E';
+    sctx.fillRect(0, 0, 512, 14);
+    // Coffee cup icon
+    sctx.fillStyle = '#FEF3C7';
+    sctx.fillRect(58, 66, 56, 62);
+    sctx.fillStyle = '#FFFFFF';
+    sctx.font = '800 50px "Inter", "Segoe UI", sans-serif';
+    sctx.textAlign = 'left';
+    sctx.textBaseline = 'middle';
+    sctx.fillText('SIHU Cafe', 140, 102);
+    const cafeTex = new THREE.CanvasTexture(signCanvas);
+    cafeTex.colorSpace = THREE.SRGBColorSpace;
+
+    const signBoard = new THREE.Mesh(
+      new THREE.BoxGeometry(2.1, 0.68, 0.16),
+      [woodMat, woodMat, woodMat, woodMat, new THREE.MeshBasicMaterial({ map: cafeTex }), woodMat]
+    );
+    signBoard.position.set(0, 2.34, 0.15);
+    signBoard.castShadow = true;
+    grp.add(signBoard);
+
+    // Outdoor seating tables & tiny low-poly chairs
+    const tableMat = new THREE.MeshLambertMaterial({ color: '#FFFFFF' });
+    const chairMat = new THREE.MeshLambertMaterial({ color: '#B45309' });
+    for (const tx of [-1.05, 1.05]) {
+      const top = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.08, 12), tableMat);
+      top.position.set(tx, 0.56, 0.98);
+      top.castShadow = true;
+      grp.add(top);
+
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 0.44, 8), woodMat);
+      leg.position.set(tx, 0.32, 0.98);
+      grp.add(leg);
+
+      for (const cxOff of [-0.52, 0.52]) {
+        const chair = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.28, 0.24), chairMat);
+        chair.position.set(tx + cxOff, 0.28, 0.98);
+        grp.add(chair);
+      }
+    }
+
+    // Round green planters
+    const potMat = new THREE.MeshLambertMaterial({ color: '#C2410C' });
+    const bushMat = new THREE.MeshLambertMaterial({ color: '#22C55E' });
+    for (const [px, pz] of [[-1.95, 1.55], [1.95, 1.55], [-1.95, -1.55], [1.95, -1.55]]) {
+      const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.14, 0.26, 8), potMat);
+      pot.position.set(px, 0.26, pz);
+      grp.add(pot);
+      const bush = new THREE.Mesh(new THREE.SphereGeometry(0.26, 10, 8), bushMat);
+      bush.position.set(px, 0.5, pz);
+      grp.add(bush);
+    }
+
+    // Warm string lights overhead
+    const poleMat = new THREE.MeshLambertMaterial({ color: '#1E242B' });
+    const bulbMat = new THREE.MeshBasicMaterial({ color: '#FDE047' });
+    for (const px of [-1.9, 1.9]) {
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 1.85, 8), poleMat);
+      pole.position.set(px, 1.05, 1.55);
+      grp.add(pole);
+    }
+    for (let i = 0; i <= 6; i++) {
+      const frac = i / 6;
+      const bx = -1.9 + frac * 3.8;
+      const sag = Math.sin(frac * Math.PI) * 0.25;
+      const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 8), bulbMat);
+      bulb.position.set(bx, 1.95 - sag, 1.55);
+      grp.add(bulb);
+    }
+
+    grp.position.set(x, 0.04, z);
+    this.scene.add(grp);
+
+    // Pick hitbox & floating callout anchor
+    const hitMesh = new THREE.Mesh(
+      new THREE.BoxGeometry(4.8, 2.8, 4.4),
+      new THREE.MeshBasicMaterial({ visible: false })
+    );
+    hitMesh.position.set(x, 1.4, z);
+    hitMesh.userData.plot = lm;
+    this.scene.add(hitMesh);
+    this.plotPickMeshes.push(hitMesh);
+
+    this.activeAnchors.push({
+      plot: lm,
+      worldPos: new THREE.Vector3(x, 3.0, z)
+    });
+  }
+
   _buildTrafficAndPedestrians() {
     const carColors = ['#EF4444', '#2563EB', '#F59E0B', '#F8FAFC'];
     const lanes = [
-      { axis: 'z', fixed: 0, dir: 1, min: -16, max: 20, speed: 3.4, offset: 0.55 },
-      { axis: 'z', fixed: 0, dir: -1, min: -16, max: 20, speed: 3.1, offset: -0.55 },
-      { axis: 'x', fixed: 0, dir: 1, min: -22, max: 22, speed: 3.6, offset: 0.55 },
+      { axis: 'z', fixed: 7.4, dir: 1, min: -16, max: 20, speed: 3.4, offset: 0.55 },
+      { axis: 'z', fixed: -7.4, dir: -1, min: -16, max: 20, speed: 3.1, offset: -0.55 },
+      { axis: 'x', fixed: 7.2, dir: 1, min: -22, max: 22, speed: 3.6, offset: 0.55 },
       { axis: 'x', fixed: -7.2, dir: -1, min: -22, max: 22, speed: 2.9, offset: -0.55 }
     ];
 

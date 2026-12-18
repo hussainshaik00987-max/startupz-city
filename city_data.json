@@ -4,9 +4,9 @@
   "handle": "@SihuSpot",
   "instagram_profile_url": "https://instagram.com/sihuspot",
   "whatsapp_community_url": "https://chat.whatsapp.com/REPLACE_WITH_YOUR_COMMUNITY_LINK",
-  "episode": 3,
-  "episode_title": "Day 03 \u2022 7 Offices Built",
-  "city_header": "Startupz City \u2014 Day 03",
+  "episode": 4,
+  "episode_title": "DAY 04 \u2022 7/24 OFFICES + SIHU CAFE LIVE",
+  "city_header": "Startupz City \u2014 Day 04",
   "total_plots": 24,
   "grid_cols": 6,
   "grid_rows": 4,
@@ -557,5 +557,26 @@
         }
       ]
     }
-  }
+  },
+  "landmarks": [
+    {
+      "id": "landmark_sihu_cafe",
+      "plot_label": "CENTRAL ZONE \u2022 SIHU CAFE",
+      "brand_name": "SIHU Cafe",
+      "callout_label": "SIHU Cafe \u2022 Founders Hangout",
+      "category": "Founders Hangout & Coffee Kiosk",
+      "tagline": "Coffee, chill breaks & startup brainstorms in the heart of Startupz City.",
+      "status": "LIVE IN STARTUPZ CITY",
+      "instagram": "@SihuSpot",
+      "row": 1.5,
+      "col": 2.5,
+      "occupied": true,
+      "is_landmark": true,
+      "services": [
+        "Founders Coffee & Chill Lounge",
+        "Outdoor String-Light Seating",
+        "Community Idea Brainstorms"
+      ]
+    }
+  ]
 }
