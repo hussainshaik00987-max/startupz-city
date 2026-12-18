@@ -570,6 +570,133 @@
           "show_disclaimer": true
         }
       ]
+    },
+    "4": {
+      "episode": 4,
+      "voice_file": "assets/part_04_voice.mp3",
+      "shots": [
+        {
+          "id": "shot_1",
+          "start_s": 0.0,
+          "end_s": 17.46,
+          "line1": "Startupz City",
+          "line2": "",
+          "italic": "DAY 04 \u2022 CITY UPGRADE",
+          "camera": "aerial_overview",
+          "show_pins": true
+        },
+        {
+          "id": "shot_2",
+          "start_s": 17.46,
+          "end_s": 21.23,
+          "line1": "Founders Hangout.",
+          "line2": "",
+          "italic": "SIHU Cafe.",
+          "camera": "focus_plot",
+          "focus_plot_id": "plot_10",
+          "show_pins": true
+        },
+        {
+          "id": "shot_3",
+          "start_s": 21.23,
+          "end_s": 27.12,
+          "line1": "Next Target.",
+          "line2": "24",
+          "italic": "Offices.",
+          "camera": "wide_elevated",
+          "show_pins": true,
+          "show_target_counter": true
+        },
+        {
+          "id": "shot_4",
+          "start_s": 27.12,
+          "end_s": 51.01,
+          "line1": "",
+          "line2": "",
+          "italic": "",
+          "camera": "wide_elevated",
+          "show_pins": false,
+          "show_poll_outro": true,
+          "show_disclaimer": true
+        }
+      ],
+      "captions": [
+        {
+          "start": 0.0,
+          "end": 2.35,
+          "text": "Idi mana Startup City Day 4."
+        },
+        {
+          "start": 2.45,
+          "end": 4.25,
+          "text": "Kotha brands add cheyaledu,"
+        },
+        {
+          "start": 4.3,
+          "end": 7.25,
+          "text": "kaani mana city ni next level ki upgrade chesam."
+        },
+        {
+          "start": 7.35,
+          "end": 12.05,
+          "text": "Ippatike 7 startup offices lo founders work chesthunnaru."
+        },
+        {
+          "start": 12.15,
+          "end": 14.75,
+          "text": "Vaallanthaa break teesukoni chill avvadaniki,"
+        },
+        {
+          "start": 14.85,
+          "end": 17.42,
+          "text": "coffee thaaguthu kotha ideas discuss cheskovadaniki"
+        },
+        {
+          "start": 17.5,
+          "end": 21.2,
+          "text": "ee roju mana city lo SIHU Cafe ni open chesam!"
+        },
+        {
+          "start": 21.3,
+          "end": 27.05,
+          "text": "Next target: 24 offices tho ee Startup City ni full ga nimpadam!"
+        },
+        {
+          "start": 27.3,
+          "end": 30.75,
+          "text": "Meeku ippatiki own startup lekapoyina parledhu."
+        },
+        {
+          "start": 30.85,
+          "end": 33.75,
+          "text": "Next episode lo mana city lo em build cheddam?"
+        },
+        {
+          "start": 33.85,
+          "end": 39.45,
+          "text": "Park, Gym, Co-Working, Gaming Zone, Podcast Studio, leda Event Stage..."
+        },
+        {
+          "start": 39.55,
+          "end": 42.3,
+          "text": "Meeru edi kavalante adi kindha comment cheyandi."
+        },
+        {
+          "start": 42.35,
+          "end": 45.95,
+          "text": "Mariyu already brand unte mee Brand Name comment cheyandi."
+        },
+        {
+          "start": 46.0,
+          "end": 48.15,
+          "text": "Next episode lo mee office kooda build chestham!"
+        },
+        {
+          "start": 48.2,
+          "end": 50.85,
+          "text": "SihuSpot ni follow ayyi ee city lo bhaagam avvandi!"
+        }
+      ]
     }
   }
 }

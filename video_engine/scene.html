@@ -12,7 +12,7 @@
       width: 1080px;
       height: 1920px;
       overflow: hidden;
-      background: #CFE8FC;
+      background: #D8CEBE;
       font-family: 'Inter', 'Segoe UI', sans-serif;
     }
     .stage-wrap {
@@ -24,6 +24,12 @@
       display: block;
       width: 1080px;
       height: 1920px;
+    }
+    .dim-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.42);
+      pointer-events: none;
     }
     #callout-layer {
       position: absolute;
@@ -41,20 +47,20 @@
       background: #FFFFFF;
       color: #0F172A;
       font-weight: 800;
-      font-size: 32px;
-      padding: 16px 32px;
-      border-radius: 20px;
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.2);
+      font-size: 30px;
+      padding: 14px 28px;
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.22);
       white-space: nowrap;
     }
     .pin-stem {
       width: 3px;
-      height: 82px;
+      height: 76px;
       background: #0F172A;
     }
     .pin-badge {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       background: #22C55E;
       border: 4px solid #FFFFFF;
@@ -64,15 +70,15 @@
     }
     .pin-badge::after {
       content: "";
-      width: 12px;
-      height: 12px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
       background: #FFFFFF;
     }
-    /* Top Editorial Headline at y = 210px */
+    /* Top Editorial Headline */
     .editorial-headline {
       position: absolute;
-      top: 210px;
+      top: 190px;
       left: 60px;
       right: 60px;
       text-align: center;
@@ -81,7 +87,7 @@
       line-height: 1.16;
       font-weight: 800;
       letter-spacing: -0.02em;
-      text-shadow: 0 2px 18px rgba(255, 255, 255, 0.65);
+      text-shadow: 0 2px 18px rgba(255, 255, 255, 0.72);
       pointer-events: none;
     }
     .editorial-headline em {
@@ -89,7 +95,125 @@
       font-style: italic;
       font-weight: 600;
     }
-    /* Floating Dark Pill Badges at y = 1480px */
+    /* Target Counter Card (Shot 3) */
+    .target-card {
+      position: absolute;
+      top: 760px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 36px;
+      padding: 46px 76px;
+      text-align: center;
+      box-shadow: 0 28px 70px rgba(15, 23, 42, 0.28);
+      border: 3px solid #22C55E;
+      pointer-events: none;
+    }
+    .target-eyebrow {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: #15803D;
+      margin-bottom: 10px;
+    }
+    .target-num {
+      font-size: 96px;
+      font-weight: 800;
+      color: #0F172A;
+      line-height: 1.05;
+    }
+    /* 6-Option Interactive Poll Outro (Shot 4) */
+    .poll-card {
+      position: absolute;
+      top: 420px;
+      left: 70px;
+      right: 70px;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 36px;
+      padding: 48px 42px;
+      text-align: center;
+      box-shadow: 0 28px 80px rgba(15, 23, 42, 0.36);
+      pointer-events: none;
+    }
+    .poll-title {
+      font-size: 52px;
+      font-weight: 800;
+      color: #0F172A;
+      margin-bottom: 34px;
+    }
+    .poll-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+    .poll-chip {
+      background: #F8FAFC;
+      border: 2.5px solid #E2E8F0;
+      border-radius: 999px;
+      padding: 22px 18px;
+      font-size: 32px;
+      font-weight: 800;
+      color: #0F172A;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+    .poll-chip.active {
+      border-color: #22C55E;
+      background: #F0FDF4;
+    }
+    .poll-cta {
+      display: inline-block;
+      background: #18181B;
+      color: #FFFFFF;
+      font-size: 32px;
+      font-weight: 800;
+      padding: 22px 46px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+    }
+    .poll-sub {
+      font-size: 28px;
+      font-weight: 700;
+      color: #475569;
+    }
+    /* Kinetic Captions */
+    .caption-bar {
+      position: absolute;
+      bottom: 245px;
+      left: 70px;
+      right: 70px;
+      text-align: center;
+      pointer-events: none;
+    }
+    .caption-pill {
+      display: inline-block;
+      background: rgba(15, 23, 42, 0.88);
+      color: #FFFFFF;
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.32;
+      padding: 16px 32px;
+      border-radius: 22px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.35);
+    }
+    .disclaimer-pill {
+      position: absolute;
+      bottom: 115px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.94);
+      color: #111827;
+      font-size: 22px;
+      font-weight: 700;
+      text-align: center;
+      padding: 14px 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+      line-height: 1.35;
+      white-space: nowrap;
+      pointer-events: none;
+    }
     .cta-pills {
       position: absolute;
       top: 1480px;
@@ -109,94 +233,44 @@
       padding: 20px 38px;
       border-radius: 999px;
       box-shadow: 0 16px 38px rgba(15, 23, 42, 0.34);
-      border: 1.5px solid rgba(255, 255, 255, 0.14);
-      white-space: nowrap;
-    }
-    /* Shot 7 Outro Brand Card + Tagline Pill */
-    .outro-overlay {
-      position: absolute;
-      top: 520px;
-      left: 0;
-      right: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 26px;
-      pointer-events: none;
-    }
-    .brand-square {
-      width: 240px;
-      height: 240px;
-      border-radius: 44px;
-      background: #18181B;
-      border: 4px solid #22C55E;
-      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #FFFFFF;
-      text-align: center;
-      padding: 18px;
-    }
-    .brand-square .logo-title {
-      font-size: 38px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .brand-square .logo-sub {
-      margin-top: 6px;
-      font-size: 20px;
-      font-weight: 700;
-      color: #22C55E;
-    }
-    .tagline-pill {
-      background: #18181B;
-      color: #FFFFFF;
-      font-size: 34px;
-      font-weight: 800;
-      padding: 18px 42px;
-      border-radius: 999px;
-      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.3);
-    }
-    .tagline-pill span {
-      color: #4ADE80;
-    }
-    .disclaimer-pill {
-      position: absolute;
-      bottom: 130px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(255, 255, 255, 0.94);
-      color: #111827;
-      font-size: 22px;
-      font-weight: 700;
-      text-align: center;
-      padding: 16px 32px;
-      border-radius: 20px;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
-      line-height: 1.35;
-      white-space: nowrap;
-      pointer-events: none;
     }
   </style>
 </head>
 <body>
   <div class="stage-wrap">
     <canvas id="gl-canvas" width="1080" height="1920"></canvas>
+    <div id="dim-backdrop" class="dim-backdrop" style="display:none;"></div>
     <div id="callout-layer"></div>
     <div id="headline" class="editorial-headline"></div>
+
+    <div id="target-card" class="target-card" style="display:none;">
+      <div class="target-eyebrow">TARGET</div>
+      <div id="target-num" class="target-num">7 Offices</div>
+    </div>
+
+    <div id="poll-card" class="poll-card" style="display:none;">
+      <div class="poll-title">Next em build cheddam?</div>
+      <div class="poll-grid">
+        <div class="poll-chip" id="chip-0">Park</div>
+        <div class="poll-chip" id="chip-1">Gym</div>
+        <div class="poll-chip" id="chip-2">Co-Working</div>
+        <div class="poll-chip" id="chip-3">Gaming Zone</div>
+        <div class="poll-chip" id="chip-4">Podcast Studio</div>
+        <div class="poll-chip" id="chip-5">Event Stage</div>
+      </div>
+      <div class="poll-cta">Follow @SihuSpot • Join Our City!</div>
+      <div class="poll-sub">Comment your idea or Brand Name</div>
+    </div>
+
     <div id="cta-pills" class="cta-pills" style="display:none;">
       <div class="dark-pill">💬 Comment your brand name</div>
       <div class="dark-pill">🚀 Comment 'COMMUNITY' for WhatsApp link</div>
     </div>
-    <div id="outro-overlay" class="outro-overlay" style="display:none;">
-      <div class="brand-square">
-        <div class="logo-title">SIHU</div>
-        <div class="logo-sub">@SihuSpot</div>
-      </div>
-      <div class="tagline-pill">Your Startup. Your Office. <span>Our City.</span></div>
+
+    <div id="caption-bar" class="caption-bar" style="display:none;">
+      <span id="caption-pill" class="caption-pill"></span>
     </div>
+
     <div id="disclaimer-pill" class="disclaimer-pill" style="display:none;">
       AI-generated virtual city project.<br>For entertainment purposes only.
     </div>
@@ -206,14 +280,20 @@
     import { MiniatureCity3D } from '../web/city3d.js';
 
     const glCanvas = document.getElementById('gl-canvas');
+    const dimEl = document.getElementById('dim-backdrop');
     const calloutLayer = document.getElementById('callout-layer');
     const headlineEl = document.getElementById('headline');
+    const targetCardEl = document.getElementById('target-card');
+    const targetNumEl = document.getElementById('target-num');
+    const pollCardEl = document.getElementById('poll-card');
     const ctaPillsEl = document.getElementById('cta-pills');
-    const outroEl = document.getElementById('outro-overlay');
+    const captionBarEl = document.getElementById('caption-bar');
+    const captionPillEl = document.getElementById('caption-pill');
     const disclaimerEl = document.getElementById('disclaimer-pill');
 
     let city3d = null;
     let shots = [];
+    let captions = [];
 
     function clamp01(v) { return Math.max(0, Math.min(1, v)); }
     function lerp(a, b, t) { return a + (b - a) * t; }
@@ -235,44 +315,28 @@
     function setCameraForShot(shot, lt) {
       const e = easeInOut(lt);
       const hq = city3d.hqFocusPos;
-      const sign = city3d.signboardFocusPos;
       const cam = city3d.camera;
 
       if (shot.camera === 'aerial_overview') {
-        cam.position.set(lerp(-5.5, -2.5, e), lerp(12.2, 10.8, e), lerp(24.0, 18.5, e));
-        cam.lookAt(lerp(-2.5, hq.x, e), 1.8, lerp(-1.5, hq.z, e));
-      } else if (shot.camera === 'hq_glide') {
-        cam.position.set(lerp(-2.5, hq.x + 5.2, e), lerp(13.5, 9.2, e), lerp(17.5, hq.z + 11.5, e));
-        cam.lookAt(hq.x, 1.8, hq.z);
-      } else if (shot.camera === 'hq_orbit') {
-        const ang = lerp(0.45, -0.45, e);
-        cam.position.set(hq.x + Math.sin(ang) * 10.5, lerp(9.2, 7.6, e), hq.z + Math.cos(ang) * 10.5);
-        cam.lookAt(hq.x, 1.9, hq.z);
-      } else if (shot.camera === 'empty_plots') {
-        cam.position.set(lerp(hq.x - 4, 6.5, e), lerp(8.5, 9.8, e), lerp(hq.z + 10, 14.0, e));
-        cam.lookAt(lerp(hq.x, 2.5, e), 1.0, lerp(hq.z, 2.5, e));
+        cam.position.set(lerp(-6.5, 4.5, e), lerp(15.0, 12.5, e), lerp(25.0, 18.5, e));
+        cam.lookAt(lerp(-2.5, 1.5, e), 1.4, lerp(-2.0, -1.5, e));
       } else if (shot.camera === 'focus_plot') {
         const target = shot.focus_plot_id ? city3d.getPlotWorldPos(shot.focus_plot_id) : hq;
-        const ang = lerp(0.42, -0.25, e);
-        cam.position.set(target.x + Math.sin(ang) * 9.8, lerp(8.8, 6.4, e), target.z + Math.cos(ang) * 10.2);
+        const ang = lerp(0.42, -0.22, e);
+        cam.position.set(target.x + Math.sin(ang) * 10.5, lerp(9.2, 6.8, e), target.z + Math.cos(ang) * 10.8);
         cam.lookAt(target.x, 1.85, target.z);
-      } else if (shot.camera === 'signboard_zoom') {
-        const target = shot.focus_plot_id ? city3d.getPlotWorldPos(shot.focus_plot_id) : sign;
-        cam.position.set(lerp(target.x - 2.0, target.x - 0.5, e), lerp(4.2, 2.0, e), lerp(target.z + 7.4, target.z + 4.3, e));
-        cam.lookAt(target.x, 1.05, target.z + 0.35);
-      } else if (shot.camera === 'boulevard_pull') {
-        // Smooth pull-back down the central avenue toward the Startupz City archway
-        cam.position.set(lerp(1.4, 0.2, e), lerp(6.8, 5.2, e), lerp(11.0, 21.5, e));
-        cam.lookAt(0, 1.8, lerp(2.0, 10.0, e));
+      } else if (shot.camera === 'wide_elevated') {
+        cam.position.set(lerp(6.0, -4.0, e), lerp(16.0, 19.5, e), lerp(22.0, 28.0, e));
+        cam.lookAt(0, 1.2, -1.5);
       } else {
-        // archway_outro: pull-back through the white concrete Startupz City archway
-        cam.position.set(0, lerp(4.8, 5.2, e), lerp(24.5, 30.5, e));
-        cam.lookAt(0, 2.3, 12.0);
+        cam.position.set(0, 14.0, 24.0);
+        cam.lookAt(0, 1.5, 0);
       }
     }
 
     window.initScene = function(cityData, episodeObj) {
-      shots = episodeObj.shots;
+      shots = episodeObj.shots || [];
+      captions = episodeObj.captions || [];
       city3d = new MiniatureCity3D(glCanvas, cityData);
       city3d.resize(1080, 1920, 1);
     };
@@ -284,12 +348,12 @@
       setCameraForShot(shot, lt);
       city3d.update(t);
 
-      // Headline HTML (Bold Sans + Italic Serif)
+      // Top headline
       const l1 = shot.line1 ? `<div>${shot.line1}</div>` : '';
       const l2 = shot.line2 || shot.italic ? `<div>${shot.line2 ? shot.line2 + ' ' : ''}<em>${shot.italic || ''}</em></div>` : '';
       headlineEl.innerHTML = l1 + l2;
 
-      // Floating green-pin white callouts
+      // Floating pins
       calloutLayer.innerHTML = '';
       if (shot.show_pins) {
         for (const item of city3d.getProjectedCallouts()) {
@@ -298,7 +362,7 @@
           el.style.left = `${item.x}px`;
           el.style.top = `${item.y}px`;
           el.innerHTML = `
-            <div class="pin-card">${item.plot.brand_name}</div>
+            <div class="pin-card">${item.plot.callout_label || item.plot.brand_name}</div>
             <div class="pin-stem"></div>
             <div class="pin-badge"></div>
           `;
@@ -306,26 +370,41 @@
         }
       }
 
-      // Shot 5 dark pill badges
-      if (shot.show_cta_pills) {
-        ctaPillsEl.style.display = 'flex';
-        ctaPillsEl.style.opacity = String(clamp01(lt * 4));
+      // Shot 3 Target Counter (7 -> 24 Offices)
+      if (shot.show_target_counter) {
+        targetCardEl.style.display = 'block';
+        const val = Math.round(lerp(7, 24, easeInOut(Math.min(1, lt * 1.35))));
+        targetNumEl.textContent = `${val} Offices`;
       } else {
-        ctaPillsEl.style.display = 'none';
+        targetCardEl.style.display = 'none';
       }
 
-      // Shot 7 Outro brand card + tagline pill + disclaimer
-      if (shot.show_outro_card) {
-        outroEl.style.display = 'flex';
-        outroEl.style.opacity = String(clamp01(lt * 4));
+      // Shot 4 Interactive 6-Option Poll Outro
+      if (shot.show_poll_outro) {
+        dimEl.style.display = 'block';
+        pollCardEl.style.display = 'block';
+        const chipTimes = [33.8, 34.7, 35.8, 36.8, 37.8, 39.0];
+        chipTimes.forEach((ct, idx) => {
+          const ch = document.getElementById(`chip-${idx}`);
+          if (ch) {
+            ch.classList.toggle('active', t >= ct && t < ct + 1.4);
+          }
+        });
       } else {
-        outroEl.style.display = 'none';
+        dimEl.style.display = 'none';
+        pollCardEl.style.display = 'none';
       }
-      if (shot.show_disclaimer) {
-        disclaimerEl.style.display = 'block';
-        disclaimerEl.style.opacity = String(clamp01(lt * 4));
+
+      ctaPillsEl.style.display = shot.show_cta_pills ? 'flex' : 'none';
+      disclaimerEl.style.display = shot.show_disclaimer ? 'block' : 'none';
+
+      // Synced kinetic captions
+      const activeCap = captions.find(c => t >= c.start && t <= c.end);
+      if (activeCap) {
+        captionBarEl.style.display = 'block';
+        captionPillEl.textContent = activeCap.text;
       } else {
-        disclaimerEl.style.display = 'none';
+        captionBarEl.style.display = 'none';
       }
     };
   </script>
