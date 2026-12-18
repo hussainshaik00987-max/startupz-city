@@ -123,12 +123,16 @@ function openPlotAction(plot) {
       ? `<a class="link-chip" href="${escapeHtml(plot.website)}" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>`
       : '';
 
+    const titleDisplay = plot.plot_number
+      ? `Plot #${String(plot.plot_number).padStart(2, '0')} • ${plot.brand_name}`
+      : plot.brand_name;
+
     drawerContent.innerHTML = `
       <div class="drawer-badges">
         <span class="badge-dark">${escapeHtml(plot.plot_label)}</span>
-        <span class="badge-green">LIVE IN STARTUPZ CITY</span>
+        <span class="badge-green">${escapeHtml(plot.status || 'LIVE IN STARTUPZ CITY')}</span>
       </div>
-      <h2 class="drawer-title">${escapeHtml(plot.brand_name)}</h2>
+      <h2 class="drawer-title">${escapeHtml(titleDisplay)}</h2>
       <p class="drawer-cat">${escapeHtml(plot.category || 'Startup')}</p>
       <p class="drawer-tagline">${escapeHtml(plot.tagline || '')}</p>
       ${servicesHtml ? `<ul class="service-list">${servicesHtml}</ul>` : ''}
@@ -137,7 +141,7 @@ function openPlotAction(plot) {
         <a class="link-chip" href="https://instagram.com/${escapeHtml(igSlug)}" target="_blank" rel="noopener noreferrer">Instagram ${escapeHtml(igHandle)}</a>
       </div>
       <a class="btn-primary drawer-cta" href="${escapeHtml(igProfileUrl)}" target="_blank" rel="noopener noreferrer">
-        Claim Your Plot
+        Claim Your Business Plot
       </a>
     `;
     drawer.hidden = false;
@@ -263,13 +267,12 @@ function bindControls() {
 
 async function init() {
   cityData = await loadCityData();
-  const built = cityData.plots.filter((p) => p.occupied).length;
-  const total = cityData.total_plots || cityData.plots.length;
+  const officeCount = cityData.plots.filter((p) => p.occupied && !p.is_cafe).length;
   const epPad = String(cityData.episode || 1).padStart(2, '0');
-  const hasCafe = (cityData.landmarks || []).some((l) => l.id === 'landmark_sihu_cafe');
-  episodeBadge.textContent = hasCafe
-    ? `DAY ${epPad} • ${built}/${total} OFFICES + SIHU CAFE LIVE`
-    : `Day ${epPad} • ${built}/${total} Offices Built`;
+  const cafePlot = cityData.plots.find((p) => p.is_cafe);
+  episodeBadge.textContent = cafePlot
+    ? `DAY ${epPad} • ${officeCount} OFFICES + SIHU CAFE LIVE (Plot #${String(cafePlot.plot_number).padStart(2, '0')})`
+    : `Day ${epPad} • ${officeCount}/${cityData.total_plots || 24} Offices Built`;
 
   joinCommunityBtn.href = getWhatsAppUrl();
   claimBusinessBtn.href = getInstagramUrl();

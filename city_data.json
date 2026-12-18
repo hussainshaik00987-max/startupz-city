@@ -5,7 +5,7 @@
   "instagram_profile_url": "https://instagram.com/sihuspot",
   "whatsapp_community_url": "https://chat.whatsapp.com/REPLACE_WITH_YOUR_COMMUNITY_LINK",
   "episode": 4,
-  "episode_title": "DAY 04 \u2022 7/24 OFFICES + SIHU CAFE LIVE",
+  "episode_title": "DAY 04 \u2022 7 OFFICES + SIHU CAFE LIVE (Plot #08)",
   "city_header": "Startupz City \u2014 Day 04",
   "total_plots": 24,
   "grid_cols": 6,
@@ -164,12 +164,26 @@
     {
       "id": "plot_08",
       "plot_number": 8,
-      "plot_label": "PLOT #08",
+      "plot_label": "PLOT #08 \u2022 SIHU CAFE",
       "row": 1,
       "col": 0,
-      "occupied": false,
+      "occupied": true,
       "prime_corner": false,
-      "signboard": true
+      "signboard": false,
+      "is_cafe": true,
+      "brand_name": "SIHU Cafe",
+      "rooftop_label": "SIHU Cafe",
+      "callout_label": "SIHU Cafe \u2022 Founders Hangout",
+      "category": "Founders Hub & Cafe",
+      "tagline": "Terracotta & timber artisanal cafe with patio seating & founders lounge.",
+      "status": "LIVE \u2022 Founders Hangout Zone",
+      "instagram": "@SihuSpot",
+      "episode_added": 4,
+      "services": [
+        "Paved Stone Patio & 4 Umbrella Tables",
+        "Warm String Lights & Potted Plants",
+        "Bike/Scooter Parking & Founders Hangout"
+      ]
     },
     {
       "id": "plot_09",
@@ -557,26 +571,5 @@
         }
       ]
     }
-  },
-  "landmarks": [
-    {
-      "id": "landmark_sihu_cafe",
-      "plot_label": "CENTRAL ZONE \u2022 SIHU CAFE",
-      "brand_name": "SIHU Cafe",
-      "callout_label": "SIHU Cafe \u2022 Founders Hangout",
-      "category": "Founders Hangout & Coffee Kiosk",
-      "tagline": "Coffee, chill breaks & startup brainstorms in the heart of Startupz City.",
-      "status": "LIVE IN STARTUPZ CITY",
-      "instagram": "@SihuSpot",
-      "row": 1.5,
-      "col": 2.5,
-      "occupied": true,
-      "is_landmark": true,
-      "services": [
-        "Founders Coffee & Chill Lounge",
-        "Outdoor String-Light Seating",
-        "Community Idea Brainstorms"
-      ]
-    }
-  ]
+  }
 }
