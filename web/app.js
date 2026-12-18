@@ -15,13 +15,13 @@ let city3d = null;
 let cityData = null;
 
 const camState = {
-  targetX: -3.7,
-  targetZ: -3.6,
-  yaw: 0.24,
-  pitch: 0.52,
-  dist: 26,
-  minDist: 10,
-  maxDist: 48
+  targetX: 0.0,
+  targetZ: -2.0,
+  yaw: 0.32,
+  pitch: 0.54,
+  dist: 28,
+  minDist: 16,
+  maxDist: 42
 };
 
 function escapeHtml(str) {
@@ -56,9 +56,9 @@ function getWhatsAppUrl() {
 function focusPlot(plot) {
   const cols = cityData.grid_cols || 6;
   const rows = cityData.grid_rows || 4;
-  camState.targetX = (plot.col - (cols - 1) / 2) * 7.4;
-  camState.targetZ = (plot.row - (rows - 1) / 2) * 7.2;
-  camState.dist = 18;
+  camState.targetX = (plot.col - (cols - 1) / 2) * 8.4;
+  camState.targetZ = (plot.row - (rows - 1) / 2) * 8.2;
+  camState.dist = 20;
 }
 
 function updateCamera() {
@@ -220,7 +220,7 @@ function bindControls() {
       const dy = e.clientY - prev.y;
       dragDist += Math.hypot(dx, dy);
       camState.yaw -= dx * 0.0055;
-      camState.pitch = Math.max(0.22, Math.min(1.18, camState.pitch + dy * 0.0045));
+      camState.pitch = Math.max(0.36, Math.min(0.92, camState.pitch + dy * 0.0045));
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     }
   });
@@ -251,11 +251,11 @@ function bindControls() {
     camState.dist = Math.min(camState.maxDist, camState.dist + 3.5);
   });
   document.getElementById('reset-cam-btn').addEventListener('click', () => {
-    camState.targetX = -3.7;
-    camState.targetZ = -3.6;
-    camState.yaw = 0.24;
-    camState.pitch = 0.52;
-    camState.dist = 26;
+    camState.targetX = 0.0;
+    camState.targetZ = -2.0;
+    camState.yaw = 0.32;
+    camState.pitch = 0.54;
+    camState.dist = 28;
   });
 
   drawerCloseBtn.addEventListener('click', () => {
